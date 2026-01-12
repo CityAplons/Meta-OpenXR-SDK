@@ -80,10 +80,6 @@ function(find_minizip)
     endif()
 
     if(ANDROID)
-        target_compile_options(minizip PRIVATE
-            $<$<COMPILE_LANGUAGE:C>:-Wno-unused-command-line-argument;-marm;-mfpu=neon>
-            $<$<COMPILE_LANGUAGE:CXX>:-Wno-unused-command-line-argument;-marm>
-        )
         target_link_libraries(minizip z)
     elseif (WIN32)
         target_include_directories(minizip
